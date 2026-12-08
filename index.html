@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -216,6 +217,7 @@
         grid-template-columns: 1fr;
         overflow-y: auto;
       }
+
       body {
         height: auto;
         min-height: 100vh;
@@ -223,6 +225,7 @@
     }
   </style>
 </head>
+
 <body>
   <header>
     <h1>Coderfy — Laboratorio JavaScript ES6+</h1>
@@ -238,12 +241,7 @@
       </div>
       <div id="app-root" class="panel-body">
         <form id="task-form" class="task-form">
-          <input
-            type="text"
-            id="task-input"
-            placeholder="Enter a new task..."
-            required
-          />
+          <input type="text" id="task-input" placeholder="Enter a new task..." required />
           <button type="submit" class="btn-primary">Add</button>
         </form>
 
@@ -333,9 +331,18 @@
         consoleOutput.innerHTML = "";
       });
     })();
+
+
+    console.error(document.querySelector(`#task-input`))
+    console.error(document.querySelector(`#task-form`))
+    console.error(document.querySelector(`#task-list`))
+
+    const nuevo_h2 = document.createElement("h2").tex
+
   </script>
 
   <!-- Punto de entrada del alumno -->
   <script type="module" src="./main.js"></script>
 </body>
+
 </html>
