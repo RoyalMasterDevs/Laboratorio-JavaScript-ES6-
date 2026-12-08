@@ -192,6 +192,11 @@ const datos = localStorage.getItem("tareas");
 
 // 3. Convertir los datos JSON en un array
 let tareas = datos ? JSON.parse(datos) : [];
+tareas = tareas.map((tarea, index) =>
+  typeof tarea === "string"
+    ? { id: Date.now() + index, nombre: tarea, completada: false }
+    : tarea
+);
 
 // 4. Función para guardar las tareas
 function guardarTareas() {
@@ -208,12 +213,29 @@ function renderizarTareas() {
 
     // Crear elemento li
     const li = document.createElement("li");
+    li.classList.toggle("completed", tarea.completada);
 
-    // Mostrar el texto de la tarea
-    li.textContent = tarea;
+    const textoTarea = document.createElement("span");
+    textoTarea.textContent = tarea.nombre;
+
+    const acciones = document.createElement("div");
+    acciones.className = "task-actions";
+
+    // Crear botón para alternar el estado de la tarea
+    const botonCompletar = document.createElement("button");
+    botonCompletar.type = "button";
+    botonCompletar.className = "btn-ghost";
+    botonCompletar.textContent = tarea.completada ? "Marcar pendiente" : "Completar";
+    botonCompletar.addEventListener("click", () => {
+      tarea.completada = !tarea.completada;
+      guardarTareas();
+      renderizarTareas();
+    });
 
     // Crear botón para eliminar
     const botonEliminar = document.createElement("button");
+    botonEliminar.type = "button";
+    botonEliminar.className = "btn-ghost";
     botonEliminar.textContent = "Eliminar";
 
     // Evento para eliminar la tarea
@@ -226,8 +248,10 @@ function renderizarTareas() {
 
     });
 
-    // Agregar botón al li
-    li.appendChild(botonEliminar);
+    acciones.appendChild(botonCompletar);
+    acciones.appendChild(botonEliminar);
+    li.appendChild(textoTarea);
+    li.appendChild(acciones);
 
     // Agregar li a la lista
     taskList.appendChild(li);
@@ -248,7 +272,7 @@ taskForm.addEventListener("submit", (event) => {
   }
 
   // Agregar tarea al array
-  tareas.push(tarea);
+  tareas.push({ id: Date.now(), nombre: tarea, completada: false });
 
   // Guardar en LocalStorage
   guardarTareas();
