@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coderfy | JavaScript ES6+ Sandbox</title>
+  <title>Coderfy | JavaScript ES6+ Sandbox DFG</title>
+  <script type="module" src="main.js"></script>
   <style>
     :root {
       --bg-app: #0f172a;
@@ -216,6 +218,7 @@
         grid-template-columns: 1fr;
         overflow-y: auto;
       }
+
       body {
         height: auto;
         min-height: 100vh;
@@ -223,9 +226,10 @@
     }
   </style>
 </head>
+
 <body>
   <header>
-    <h1>Coderfy — Laboratorio JavaScript ES6+</h1>
+    <h1>Coderfy — Laboratorio JavaScript ES6+ DFG</h1>
     <span class="badge">ES Modules + Live Server</span>
   </header>
 
@@ -238,12 +242,7 @@
       </div>
       <div id="app-root" class="panel-body">
         <form id="task-form" class="task-form">
-          <input
-            type="text"
-            id="task-input"
-            placeholder="Enter a new task..."
-            required
-          />
+          <input type="text" id="task-input" placeholder="Enter a new task..." required />
           <button type="submit" class="btn-primary">Add</button>
         </form>
 
@@ -338,4 +337,5 @@
   <!-- Punto de entrada del alumno -->
   <script type="module" src="./main.js"></script>
 </body>
+
 </html>
